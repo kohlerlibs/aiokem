@@ -41,7 +41,7 @@ REDACTED_LISTS = [
 ]
 
 
-def redact_fields(log_message: Any) -> Any:
+def redact_fields(log_message: Any) -> Any:  # noqa: PLR0912  # one walk over dicts and lists
     """Removes redacted fields from messages."""
     # This can be optimized, but for now, it works and has a test.
     if isinstance(log_message, dict):

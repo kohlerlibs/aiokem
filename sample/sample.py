@@ -38,7 +38,7 @@ async def main(email: str, password: str) -> None:
         # Get notifications
         notifications = await kem.get_notifications()
         if len(notifications):
-            _LOGGER.info(f"Found {len(notifications)} notification(s)")
+            _LOGGER.info("Found %s notification(s)", len(notifications))
 
         # Get the list of homes
         homes = await kem.get_homes()
@@ -55,7 +55,7 @@ async def main(email: str, password: str) -> None:
                     if data["device"]["alertCount"]:
                         alerts = await kem.get_alerts(generator_id)
                         for alert in alerts:
-                            _LOGGER.info(f"Alert ({alert['type']}): {alert['name']}")
+                            _LOGGER.info("Alert (%s): %s", alert["type"], alert["name"])
 
                 await asyncio.sleep(60)  # Sleep for 1 minute before fetching again
         except KeyboardInterrupt:

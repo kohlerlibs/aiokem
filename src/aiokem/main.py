@@ -6,10 +6,9 @@ import asyncio
 import contextlib
 import logging
 import time
-from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime, timedelta, tzinfo
 from http import HTTPStatus
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import jwt
 from aiohttp import (
@@ -32,6 +31,9 @@ from .exceptions import (
     ServerError,
 )
 from .message_logger import log_json_message
+
+if TYPE_CHECKING:
+    from collections.abc import Awaitable, Callable
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -165,12 +167,11 @@ class AioKem:
                     f"{response_data.get('error_description', 'unknown')} "
                     f"Code {response.status}"
                 )
-            else:
-                raise AuthenticationError(
-                    f"Authentication failed: "
-                    f"{response_data.get('error_description', 'unknown')} "
-                    f"Code {response.status}"
-                )
+            raise AuthenticationError(
+                f"Authentication failed: "
+                f"{response_data.get('error_description', 'unknown')} "
+                f"Code {response.status}"
+            )
         self._token = response_data.get("access_token")
         if not self._token:
             raise ServerError("Login failed: No access token received")
@@ -183,7 +184,7 @@ class AioKem:
         self._token_expires_at = time.monotonic() + self._token_expires_in
         _LOGGER.debug(
             "Authentication successful. Token expires at %s",
-            datetime.now() + timedelta(seconds=self._token_expires_in),
+            datetime.now(UTC) + timedelta(seconds=self._token_expires_in),
         )
 
     async def authenticate(
@@ -261,22 +262,21 @@ class AioKem:
         if response.status == HTTPStatus.OK:
             try:
                 response_data = await response.json()
-                if _LOGGER.isEnabledFor(logging.DEBUG):
-                    log_json_message(response_data)
-                _LOGGER.debug("Data successfully fetched from %s", url)
-                return response_data
             except ContentTypeError as e:
                 raise CommunicationError(
                     f"Failed to parse response: {e} "
                     f"Content-Type: {response.headers.get(hdrs.CONTENT_TYPE)}"
                     f"Text: {await response.text()}"
                 ) from e
+            if _LOGGER.isEnabledFor(logging.DEBUG):
+                log_json_message(response_data)
+            _LOGGER.debug("Data successfully fetched from %s", url)
+            return response_data
 
         response_data = await response.text()
         if response.status == HTTPStatus.UNAUTHORIZED:
             raise AuthenticationError(f"Unauthorized: {response_data}")
-        else:
-            raise ServerError(f"Status: {response.status} Response: {response_data}")
+        raise ServerError(f"Status: {response.status} Response: {response_data}")
 
     async def _retry_auth(self) -> bool:
         """Retry authentication."""

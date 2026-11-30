@@ -6,8 +6,6 @@ from __future__ import annotations
 class AioKemError(Exception):
     """Base exception for the aiokem package."""
 
-    pass
-
 
 class ServerError(AioKemError):
     """Exception raised for server-related errors."""
