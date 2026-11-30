@@ -30,7 +30,7 @@ Python 3.12+ is supported; CI tests 3.12 to 3.15.
 
 - Keep the API async and fully typed.
 - `AioKem` takes the caller's `aiohttp.ClientSession`; never create one inside the library.
-- Never log or raise tokens, passwords or unredacted responses. Response logging goes through `log_json_message`.
+- Never log tokens, passwords or unredacted responses; response logging goes through `log_json_message`.
 - New endpoints need a fixture with a real (redacted) response shape and a test against it.
 - Lint rules match uiprotect's ruff configuration; fix findings rather than adding ignores.
 
