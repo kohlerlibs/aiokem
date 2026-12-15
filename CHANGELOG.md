@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.1.5 (2026-12-15)
+
+### Bug fixes
+
+- Redact userid and addedby, update fixtures with new api fields ([`2f72c44`](https://github.com/kohlerlibs/aiokem/commit/2f72c4423a7ec5520ab604e55b050b629b83255e))
+
+### Documentation
+
+- Add claude.md pointing to agents.md ([`e83bc81`](https://github.com/kohlerlibs/aiokem/commit/e83bc81c1b9d6a6a72a966af962b0f183c1aa9dc))
+- Add agents.md ([`32ae607`](https://github.com/kohlerlibs/aiokem/commit/32ae607981c1c955b320174aebbd7b2ea4742998))
+
 ## v1.1.4 (2025-06-10)
 
 ### Bug fixes
