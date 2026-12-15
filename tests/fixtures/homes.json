@@ -39,10 +39,14 @@
         "currentFirmware": "RDC2.4 3.4.5",
         "isConnected": true,
         "lastConnectedTimestamp": "2025-04-14T09:30:17+00:00",
+        "connectionType": "Ethernet",
         "deviceIpAddress": "1.1.1.1:2402",
+        "hubData": null,
         "macAddress": "91:E1:20:63:10:00",
+        "shutdownReason": null,
         "status": "ReadyToRun",
         "statusUpdateTimestamp": "2025-04-14T09:29:01+00:00",
+        "latestParameterUpdateTimestamp": "2025-04-14T09:35:02+00:00",
         "dealerOrgs": [
           {
             "id": 123,
@@ -69,13 +73,33 @@
           }
         ],
         "alertCount": 0,
+        "activeAlerts": [],
         "model": "Model20KW",
         "modelDisplayName": "20 KW",
         "lastMaintenanceTimestamp": "2025-04-10T09:12:59",
         "nextMaintenanceTimestamp": "2026-04-10T09:12:59",
         "maintenancePeriodDays": 365,
         "hasServiceAgreement": null,
-        "totalRuntimeHours": 120.2
+        "totalRuntimeHours": 120.2,
+        "serviceAgreementStatus": "MissingData",
+        "cellularExpiryDate": null,
+        "cellularDataStatus": null,
+        "cellKitPaymentStatus": null,
+        "uptimePercent": null,
+        "engineState": "Standby",
+        "engineStateDisplayNameEn": "Standby",
+        "cellKitAutorenew": null
+      }
+    ],
+    "users": [
+      {
+        "userId": "00uABCDEFGHIJ1234567",
+        "firstName": "Pete",
+        "lastName": "Rage",
+        "email": "pete.rage@rage.com",
+        "isLoggedInUser": true,
+        "isPendingUser": false,
+        "invitationDate": "2025-04-17T11:56:22.8683626+00:00"
       }
     ]
   }
