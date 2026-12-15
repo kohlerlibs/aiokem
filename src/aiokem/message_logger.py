@@ -35,6 +35,8 @@ REDACTED_FIELDS = [
     "email",
     "firstName",
     "lastName",
+    "userId",
+    "addedBy",
 ]
 REDACTED_LISTS = [
     "deviceSerialNumbers",

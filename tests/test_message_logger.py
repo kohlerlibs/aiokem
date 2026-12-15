@@ -10,6 +10,7 @@ from tests.conftest import load_fixture_file
     [
         "homes.json",
         "generator_data_rdc2v4.json",
+        "generator_data_rdc2.json",
     ],
 )
 async def test_message_logger(

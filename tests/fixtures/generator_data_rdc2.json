@@ -22,8 +22,11 @@
     "currentFirmware": "RDC2 6.12.2",
     "isConnected": true,
     "lastConnectedTimestamp": "2025-05-22T18:04:59+00:00",
+    "connectionType": "Ethernet",
     "deviceIpAddress": "1.1.1.1",
+    "hubData": null,
     "macAddress": "00:11:22:33:44:55",
+    "shutdownReason": null,
     "status": "ReadyToRun",
     "statusUpdateTimestamp": "2025-05-22T18:04:05+00:00",
     "latestParameterUpdateTimestamp": "2025-05-24T01:38:50+00:00",
@@ -53,14 +56,24 @@
       }
     ],
     "alertCount": 0,
+    "activeAlerts": [],
     "model": "Model14KW",
     "modelDisplayName": "14 KW",
     "lastMaintenanceTimestamp": "2024-11-12T12:36:09",
     "nextMaintenanceTimestamp": "2025-11-12T12:36:09",
     "maintenancePeriodDays": 365,
     "hasServiceAgreement": null,
-    "totalRuntimeHours": 399.6
+    "totalRuntimeHours": 399.6,
+    "serviceAgreementStatus": "MissingData",
+    "cellularExpiryDate": null,
+    "cellularDataStatus": null,
+    "cellKitPaymentStatus": null,
+    "uptimePercent": null,
+    "engineState": "Standby",
+    "engineStateDisplayNameEn": "Standby",
+    "cellKitAutorenew": null
   },
+  "generators": [],
   "powerSource": "Unknown",
   "switchState": "Auto",
   "coolingType": "Air",
@@ -80,7 +93,8 @@
     "runningMode": null,
     "durationMinutes": 20,
     "lastStartTimestamp": "2025-05-19T14:00:00+00:00",
-    "lastEndTimestamp": "2025-05-19T14:20:00+00:00"
+    "lastEndTimestamp": "2025-05-19T14:20:00+00:00",
+    "supportsNextExerciseDateTimeParam": false
   },
   "lastRanTimestamp": "2025-05-19T14:00:00+00:00",
   "totalRuntimeHours": 399.6,
@@ -91,6 +105,7 @@
   "associatedUsers": ["rage@gmail.com"],
   "controllerClockTimestamp": "2025-05-23T21:37:35",
   "fuelType": "LiquidPropane",
+  "fuelLevelPercent": null,
   "batteryVoltageV": 13.4,
   "engineCoolantTempF": null,
   "engineFrequencyHz": 0,
@@ -106,6 +121,7 @@
   "setOutputVoltageV": 240,
   "utilityVoltageV": 0,
   "engineState": "Standby",
+  "engineSequencerState": null,
   "engineStateDisplayNameEn": "Standby",
   "loadShed": {
     "isConnected": false,
@@ -188,5 +204,17 @@
         "isReadOnly": false
       }
     ]
-  }
+  },
+  "cellularExpiryDate": null,
+  "cellularInstallationDate": null,
+  "cellularDataPercentage": null,
+  "cellularDataStatus": null,
+  "cellularKitOnline": null,
+  "ats": [],
+  "installProgress": null,
+  "autoFirmwareUpdateEnabled": true,
+  "scheduledFirmwareUpdateTimestamp": null,
+  "firmwareUpdate": null,
+  "displayNameModifiedDate": null,
+  "addressModifiedDate": null
 }
