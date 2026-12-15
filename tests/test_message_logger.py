@@ -1,3 +1,5 @@
+from typing import Any
+
 import pytest
 import syrupy
 
@@ -19,3 +21,22 @@ async def test_message_logger(
     resp = load_fixture_file(message_file)
     result = redact_fields(resp)
     assert result == snapshot
+
+
+def test_redact_fields_keeps_empty_values() -> None:
+    message: dict[str, Any] = {
+        "device": {
+            "macAddress": None,
+            "address2": "",
+            "adminEmails": [],
+            "serialNumber": "ABC123",
+        }
+    }
+    assert redact_fields(message) == {
+        "device": {
+            "macAddress": None,
+            "address2": "",
+            "adminEmails": [],
+            "serialNumber": "**redacted**",
+        }
+    }

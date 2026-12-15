@@ -43,9 +43,8 @@ REDACTED_LISTS = [
 ]
 
 
-def redact_fields(log_message: Any) -> Any:  # noqa: PLR0912  # one walk over dicts and lists
+def redact_fields(log_message: Any) -> Any:
     """Removes redacted fields from messages."""
-    # This can be optimized, but for now, it works and has a test.
     if isinstance(log_message, dict):
         for k, v in log_message.items():
             if isinstance(v, dict):
@@ -56,17 +55,12 @@ def redact_fields(log_message: Any) -> Any:  # noqa: PLR0912  # one walk over di
                 else:
                     log_message[k] = [redact_fields(i) for i in v]
         for field in REDACTED_FIELDS:
-            if field in log_message:
+            # Keep missing values visible so logs show when a field is not set
+            if log_message.get(field) not in (None, "", []):
                 log_message[field] = REDACTED
     elif isinstance(log_message, list):
         for i in range(len(log_message)):
-            if isinstance(log_message[i], dict):
-                log_message[i] = redact_fields(log_message[i])
-            elif isinstance(log_message[i], list):
-                log_message[i] = [redact_fields(j) for j in log_message[i]]
-            for field in REDACTED_FIELDS:
-                if field in log_message[i]:
-                    log_message[i][field] = REDACTED
+            log_message[i] = redact_fields(log_message[i])
     return log_message
 
 

@@ -226,7 +226,7 @@
 # ---
 # name: test_message_logger[generator_data_rdc2v4.json]
   dict({
-    'addedBy': '**redacted**',
+    'addedBy': None,
     'associatedUsers': '**redacted**',
     'batteryVoltageV': 13.9,
     'connectionType': 'Unknown',
@@ -236,7 +236,7 @@
     'device': dict({
       'address': dict({
         'address1': '**redacted**',
-        'address2': '**redacted**',
+        'address2': None,
         'city': '**redacted**',
         'country': '**redacted**',
         'lat': '**redacted**',
@@ -251,11 +251,11 @@
         dict({
           'address': dict({
             'address1': '**redacted**',
-            'address2': '**redacted**',
+            'address2': None,
             'city': '**redacted**',
-            'country': '**redacted**',
-            'lat': '**redacted**',
-            'long': '**redacted**',
+            'country': None,
+            'lat': None,
+            'long': None,
             'postalCode': '**redacted**',
             'state': '**redacted**',
           }),
@@ -422,7 +422,7 @@
     dict({
       'address': dict({
         'address1': '**redacted**',
-        'address2': '**redacted**',
+        'address2': None,
         'city': '**redacted**',
         'country': '**redacted**',
         'lat': '**redacted**',
@@ -436,7 +436,7 @@
           ]),
           'address': dict({
             'address1': '**redacted**',
-            'address2': '**redacted**',
+            'address2': None,
             'city': '**redacted**',
             'country': '**redacted**',
             'lat': '**redacted**',
@@ -456,11 +456,11 @@
             dict({
               'address': dict({
                 'address1': '**redacted**',
-                'address2': '**redacted**',
+                'address2': None,
                 'city': '**redacted**',
-                'country': '**redacted**',
-                'lat': '**redacted**',
-                'long': '**redacted**',
+                'country': None,
+                'lat': None,
+                'long': None,
                 'postalCode': '**redacted**',
                 'state': '**redacted**',
               }),

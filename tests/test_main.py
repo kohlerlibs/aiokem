@@ -216,7 +216,7 @@ async def test_authenticate_exceptions() -> None:
                 '"lat": "**redacted**"',
                 '"long": "**redacted**"',
                 '"address1": "**redacted**"',
-                '"address2": "**redacted**"',
+                '"address2": null',
                 '"city": "**redacted**"',
                 '"state": "**redacted**"',
                 '"postalCode": "**redacted**"',
